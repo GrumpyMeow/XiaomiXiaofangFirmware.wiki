@@ -4,16 +4,24 @@
 [Sonix SN98660](http://www.sonix.com.tw/article-en-958-25165), ARM9, ARM926EJ-S 402MHZ, USB host,
 
 ## Connections: 
-Serial console 3.3v 4pin (rx,tx,3.3v,gnd)
-USB: only used for powering thoughput to secondary device
-Micro USB: only used for powering
+* Serial console 3.3v 4pin (rx,tx,3.3v,gnd)
+* USB 1.0/2.0 Type A: only used for powering thoughput to secondary device
+* USB 1.0/2.0 Type Micro B: only used for powering
 
 ## Speaker:
+
+## SDCard Connector:
 
 ## Amplifier:
 
 ## Wireless
 RTL8188EU/RTL8188ETV ?
+
+## Infrared lighting
+2 leds
+
+## Light sensor
+1 sensor
 
 ## Microphone:
 
@@ -24,5 +32,6 @@ RTL8188EU/RTL8188ETV ?
 ## Optical sensor: [Smartsens SC2135](http://www.smartsenstech.com/page161)
 
 ## Lenses:
+* F2.0 Aperture
 
 ## Case: Dimensions: ?
