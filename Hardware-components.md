@@ -1,7 +1,7 @@
 # Xiaomi Xiaofang Hardware
 
 ## CPU: 
-[Sonix SN98660](http://www.sonix.com.tw/article-en-958-25165), ARM9, ARM926EJ-S 402MHZ, USB host,
+* [Sonix SN98660AFG 168P] JTE0(http://www.sonix.com.tw/article-en-958-25165), ARM9, ARM926EJ-S 402MHZ, USB host,
 
 ## Connections: 
 * Serial console 3.3v 4pin (rx,tx,3.3v,gnd)
@@ -15,8 +15,8 @@
 ## Amplifier:
 
 ## Wireless
-* Soldered module
-* RTL8188EU/RTL8188ETV ?
+* Soldered module WM447 v1.2
+* Chipset RTL8188ETV
 
 ## Wireless antenna
 * Plate with connector
