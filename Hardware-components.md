@@ -15,7 +15,11 @@
 ## Amplifier:
 
 ## Wireless
-RTL8188EU/RTL8188ETV ?
+* Soldered module
+* RTL8188EU/RTL8188ETV ?
+
+## Wireless antenna
+* Plate with connector
 
 ## Infrared lighting
 * 2 leds: 850nm 0,5Watt 
