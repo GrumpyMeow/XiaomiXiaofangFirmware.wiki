@@ -18,7 +18,7 @@
 RTL8188EU/RTL8188ETV ?
 
 ## Infrared lighting
-2 leds
+* 2 leds: 850nm 0,5Watt 
 
 ## Light sensor
 1 sensor
@@ -33,5 +33,8 @@ RTL8188EU/RTL8188ETV ?
 
 ## Lenses:
 * F2.0 Aperture
+* Viewing Angle: 110 degrees
 
-## Case: Dimensions: ?
+## Case
+* Dimensions (h x w x d): 56mm x 50mm x 50mm
+* Weight: 100grams
