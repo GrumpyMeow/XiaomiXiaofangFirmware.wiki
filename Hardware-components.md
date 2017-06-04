@@ -15,7 +15,7 @@
 ## Amplifier:
 
 ## Wireless
-* Soldered module WM447 v1.2
+* Soldered module WM447 v2.1
 * Chipset RTL8188ETV
 
 ## Wireless antenna
@@ -42,3 +42,5 @@
 ## Case
 * Dimensions (h x w x d): 56mm x 50mm x 50mm
 * Weight: 100grams
+
+http://www.geekifix.com/wp/archives/272.html
