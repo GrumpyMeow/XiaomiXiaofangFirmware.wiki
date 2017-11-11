@@ -117,8 +117,49 @@ config VIDEO_SENSOR_SC2135
 * Edit the file: ```snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rc.local```
 * Add the following instruction at the end of the file:
 ```
-rtw_simple_config -i wlan0 -p 12345678 -d -n camera -c /etc/wpa_supplicant.conf &
+cp /bin/rtw_simple_config /tmp
+cd /tmp
+./rtw_simple_config -i wlan0 -p 12345678 -d -n camera -c /etc/wpa_supplicant.conf &
 ```
+
+## Enable concurrent mode
+* Edit the file: ```/snx_sdk/driver/usb-wifi/src/driver/rtl8188EUS_v4.3.15_13239_simpleconfig/Makefile```
+* Search for: ```SONIX926```
+* Uncomment the line: ```#EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE```
+
+
+* Edit the file: ```/snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rc.local```
+* Add to the file: 
+```
+ifconfig wlan1 up
+hostapd -B /etc/hostapd.conf
+```
+* Create file hostapd.conf in: ```/snx_sdk/filesystem/rootfs/src/target/root/etc_default/```
+With contents:
+```
+interface=wlan1
+ctrl_interface=/var/run/hostapd
+ssid=camera
+channel=2
+wpa=2
+wpa_passphrase=password
+auth_algs=1
+ignore_broadcast_ssid=0
+eap_server=1
+
+driver=rtl871xdrv
+beacon_int=100
+hw_mode=g
+ieee80211n=1
+wme_enabled=1
+ht_capab=[SHORT-GI-20][SHORT-GI-40]
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=CCMP
+max_num_sta=8
+wpa_group_rekey=86400
+```
+
+
 
 ## Compilation of the firmware
 * navigate to: ```/snx_sdk/buildscripts/```
@@ -135,9 +176,15 @@ rtw_simple_config -i wlan0 -p 12345678 -d -n camera -c /etc/wpa_supplicant.conf 
 * Select: Sonix Driver > NVRAM support: enable
 * Execute: ```make```
 * Execute: ```make install```
+* Copy the file FIRMWARE_660R.bin from /snx_sdk/image/ and place it on a sdcard to flash to the camera.
 
 
 
+# TODO:
+* Describe how to install snx_rtsp_server
+* Describe how to add Sonix_proj
+* Describe how to setup the camera 
+* Describe how to view the webui at: http://xx.xx.xx.xx:8000
 
 ## Add snx_rtsp_server
 (I've unable to compile the code thus )
