@@ -159,6 +159,17 @@ max_num_sta=8
 wpa_group_rekey=86400
 ```
 
+## Enable Sonix EZ-SETUP
+* later on select "EZ-SETUP" in "make menuconfig".
+* Edit the file: ```/snx_sdk/app/ez-setup/src/ez-setup/Makefile```
+* Change: "CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_0_3_10997" to "CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_0_3"
+* Add:
+```
+ifeq ($(CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_15), y)
+CFLAGS 		+= -DRTL8188=1
+endif
+```
+
 
 
 ## Compilation of the firmware
