@@ -1,10 +1,12 @@
-# Create custom firmware for Xiaomi Xiaofang camera
+These instructions will enable you to construct your own firmware for the Xiaomi Xiaofang camera. The firmware will not overwrite the kernel, but will overwrite the ROOTFS-R.
+
+The firmware file "FIRMWARE_660R.bin" should be placed in the root of a FAT formatted sdcard. Holding the setup button for 10 seconds during powering-on the camera with the sdcard inserted.
 
 # Prerequisites
 * Sonix Virtual Appliance image
 * Sonix SDK SN986 v1.60
 * Assets package
-
+* [optional] "USR SimpleConfig" from the AppStore to configure the camera
 
 ## extract the SDK
 * Navigate to a directory: ```cd /root```
