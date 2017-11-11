@@ -174,6 +174,7 @@ wpa_group_rekey=86400
 * Select: Sonix Driver > select optical sensor sc2135 (deselect others)
 * Select: Sonix Driver > USB WiFi Drivers > RTL8188EUS v4.3.0.15 with simpleconffig
 * Select: Sonix Driver > NVRAM support: enable
+* Optional: Select: rtsp_server, ez-setup
 * Execute: ```make```
 * Execute: ```make install```
 * Copy the file FIRMWARE_660R.bin from /snx_sdk/image/ and place it on a sdcard to flash to the camera.
