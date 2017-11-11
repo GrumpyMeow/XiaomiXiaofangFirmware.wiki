@@ -107,6 +107,12 @@ config VIDEO_SENSOR_SC2135
 * Search for: ```[usb-wifi]```
 * Append "source": ```type=driver|compile_rescue|source```
 
+## Correct wifi driver version keys
+* Edit the file: ```/snx_sdk/driver/usb-wifi/src/driver/Makefile```
+* Modify the line to this: ```SUB_DIRS-$(CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_0_3) += rtl8188EUS_v4.3.0.3_10997```
+* Modify the line to this: ```SUB_DIRS-$(CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_15) += rtl8188EUS_v4.3.15_13239_simpleconfig```
+
+
 ## Start Realtek SimpleConfig during boot
 * Edit the file: ```snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rc.local```
 * Add the following instruction at the end of the file:
