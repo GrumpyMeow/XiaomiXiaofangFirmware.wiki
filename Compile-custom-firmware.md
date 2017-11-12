@@ -193,6 +193,10 @@ endif
 
 
 # TODO:
+* Loading the sensor files does not work: /etc/firmware/sensor.list is empty (/snx_sdk/driver/video/rootfs/root/etc_default/firmware/)
+* Check for /etc/hostapd.conf and skip SimpleConfig.
+* Fix and describe snx_rtsp_server usage
+* Fix sonix_proj
 * Describe how to install snx_rtsp_server
 * Describe how to add Sonix_proj
 * Describe how to setup the camera 
