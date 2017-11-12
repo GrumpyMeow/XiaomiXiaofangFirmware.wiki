@@ -194,6 +194,16 @@ endif
 
 # TODO:
 * Loading the sensor files does not work: /etc/firmware/sensor.list is empty (/snx_sdk/driver/video/rootfs/root/etc_default/firmware/)
+```
+if [ ! -f /etc/wpa_supplicant.conf ]; then
+	cp /bin/rtw_simple_config /tmp
+	cd /tmp
+	./rtw_simple_config -i wlan0 -p 12345678 -n camera -c /etc/wpa_supplicant.conf &
+else
+	ifconfig wlan1 up
+	hostapd -B /etc/hostapd.conf
+fi
+```
 * Check for /etc/hostapd.conf and skip SimpleConfig.
 * Fix and describe snx_rtsp_server usage
 * Fix sonix_proj
