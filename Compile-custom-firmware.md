@@ -197,6 +197,10 @@ endif
 * Describe how to add Sonix_proj
 * Describe how to setup the camera 
 * Describe how to view the webui at: http://xx.xx.xx.xx:8000
+* snx_nvram driver is missing
+* Enable Sonix EZ-SETUP ssid=UID.conf    ssid_key=w^2smpAz
+   snx_rst
+
 
 ## Add snx_rtsp_server
 (I've unable to compile the code thus )
