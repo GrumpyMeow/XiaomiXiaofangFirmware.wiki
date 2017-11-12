@@ -208,6 +208,8 @@ endif
 * Describe how to install snx_rtsp_server
 * Describe how to add Sonix_proj
 * Describe how to setup the camera 
+* Describe how to change the password
+* Describe how to connect telnet
 * Describe how to view the webui at: http://xx.xx.xx.xx:8000
 * Enable Sonix EZ-SETUP ssid=UID.conf    ssid_key=w^2smpAz
    snx_rst
