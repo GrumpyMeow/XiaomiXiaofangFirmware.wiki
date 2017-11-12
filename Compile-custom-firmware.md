@@ -44,6 +44,7 @@ iface eth0 inet dhcp
 * Remove the line: ```#modprobe rt3070sta```
 * Remove the line: ```#modprobe rt5370sta```
 * Uncomment the line: ```modprobe 8188eu```
+* Replace the line: ```#insmod isp driver``` with ```modprobe sc2135```
 * Uncomment the line: ```#modprobe snx_rtc```
 * Uncomment the line: ```#modprobe snx_vb2```
 * Uncomment the line: ```#modprobe snx_vc snx_vb2=1 snx_percent=0```
@@ -202,14 +203,12 @@ endif
 
 
 # TODO:
-* Loading the sensor files does not work: /etc/firmware/sensor.list is empty (/snx_sdk/driver/video/rootfs/root/etc_default/firmware/)
 * Fix and describe snx_rtsp_server usage
 * Fix sonix_proj
 * Describe how to install snx_rtsp_server
 * Describe how to add Sonix_proj
 * Describe how to setup the camera 
 * Describe how to view the webui at: http://xx.xx.xx.xx:8000
-* snx_nvram driver is missing
 * Enable Sonix EZ-SETUP ssid=UID.conf    ssid_key=w^2smpAz
    snx_rst
 
