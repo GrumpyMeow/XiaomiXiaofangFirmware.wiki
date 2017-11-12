@@ -111,6 +111,9 @@ endif
 * extract "IQ.bin.gz" to: ```/snx_sdk/driver/iq/ko/isp3/firmware/sc2135/```
 * extract "IQ.bin.gz" to: ```/snx_sdk/driver/iq/rootfs/root/etc_default/firmware/sc2135/```
 
+## Add a snx_isp.ko with support for sc2135
+* Replace the file ```/snx_sdk/driver/video/ko/isp3/snx_isp.ko``` with the version from the assets to support the sc2135 optical sensor.
+
 ## Enable support for nvram
 * Edit the file: ```/snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rcS```
 * Add the line: ```modprobe snx_nvram```
