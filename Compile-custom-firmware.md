@@ -95,12 +95,24 @@ config VIDEO_SENSOR_SC2135
  	default n
 ```
 
+### Add sc2135 to sensor.list
+* Edit the file: ```/snx_sdk/driver/video/ko/isp3/Makefile```
+* Add:
+```
+ifdef CONFIG_VIDEO_SENSOR_SC2135
+INS_SENSOR		+= sc2135
+endif
+```
+
 ### Place SC2135 binary files
-* extract "sensor.list.gz" to: ```/snx_sdk/driver/video/rootfs/root/etc_default/firmware/```
 * extract "sc2135.ko.gz" to: ```/snx_sdk/driver/video/ko/isp3/sensor/```
 * extract "sc2135.ko.gz" to: ```/snx_sdk/driver/video/rootfs/lib/modules/2.6.35.12/kernel/drivers/```
 * extract "IQ.bin.gz" to: ```/snx_sdk/driver/iq/ko/isp3/firmware/sc2135/```
 * extract "IQ.bin.gz" to: ```/snx_sdk/driver/iq/rootfs/root/etc_default/firmware/sc2135/```
+
+## Enable support for nvram
+* Edit the file: ```/snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rcS```
+* Add the line: ```modprobe snx_nvram```
 
 ## Add instructions for compilation of the wifi drivers
 * Edit the file: ```snx_sdk/buildscripts/modules```
@@ -112,28 +124,25 @@ config VIDEO_SENSOR_SC2135
 * Modify the line to this: ```SUB_DIRS-$(CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_0_3) += rtl8188EUS_v4.3.0.3_10997```
 * Modify the line to this: ```SUB_DIRS-$(CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_15) += rtl8188EUS_v4.3.15_13239_simpleconfig```
 
-
 ## Start Realtek SimpleConfig during boot
 * Edit the file: ```snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rc.local```
 * Add the following instruction at the end of the file:
 ```
-cp /bin/rtw_simple_config /tmp
-cd /tmp
-./rtw_simple_config -i wlan0 -p 12345678 -d -n camera -c /etc/wpa_supplicant.conf &
+if [ ! -f /etc/wpa_supplicant.conf ]; then
+	cp /bin/rtw_simple_config /tmp
+	cd /tmp
+	./rtw_simple_config -i wlan0 -p 12345678 -n camera -c /etc/wpa_supplicant.conf &
+	sleep 5s
+fi
+ifconfig wlan1 up
+hostapd -B /etc/hostapd.conf
 ```
 
 ## Enable concurrent mode
 * Edit the file: ```/snx_sdk/driver/usb-wifi/src/driver/rtl8188EUS_v4.3.15_13239_simpleconfig/Makefile```
 * Search for: ```SONIX926```
 * Uncomment the line: ```#EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE```
-
-
 * Edit the file: ```/snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rc.local```
-* Add to the file: 
-```
-ifconfig wlan1 up
-hostapd -B /etc/hostapd.conf
-```
 * Create file hostapd.conf in: ```/snx_sdk/filesystem/rootfs/src/target/root/etc_default/```
 With contents:
 ```
@@ -194,17 +203,6 @@ endif
 
 # TODO:
 * Loading the sensor files does not work: /etc/firmware/sensor.list is empty (/snx_sdk/driver/video/rootfs/root/etc_default/firmware/)
-```
-if [ ! -f /etc/wpa_supplicant.conf ]; then
-	cp /bin/rtw_simple_config /tmp
-	cd /tmp
-	./rtw_simple_config -i wlan0 -p 12345678 -n camera -c /etc/wpa_supplicant.conf &
-else
-	ifconfig wlan1 up
-	hostapd -B /etc/hostapd.conf
-fi
-```
-* Check for /etc/hostapd.conf and skip SimpleConfig.
 * Fix and describe snx_rtsp_server usage
 * Fix sonix_proj
 * Describe how to install snx_rtsp_server
