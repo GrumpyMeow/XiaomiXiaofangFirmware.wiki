@@ -245,3 +245,87 @@ Make sure you are connected on a 2.4Ghz network
 Create online a QRCode with the pincode
 
 
+## snx_rtsp_server output to /usr/bin and not /usb/bin/example/ipc_func
+* Edit the file: ```/snx_sdk/app/example/src/ipc_func/rtsp_server/Makefile```
+* Replace line: ```BIN_INS_DIR	:= $(INSTALL_DIR)/bin/example``` with ```BIN_INS_DIR	:= $(INSTALL_DIR)/bin```
+
+
+```
+	@ if [ ! -d $(BIN_INS_DIR)/$(CATEGORY) ]; \
+	then \
+		install -d $(BIN_INS_DIR)/$(CATEGORY); \
+	fi
+	install -c $(NAME) $(BIN_INS_DIR)/$(CATEGORY)
+```
+```
+	@ if [ ! -d $(BIN_INS_DIR) ]; \
+	then \
+		install -d $(BIN_INS_DIR); \
+	fi
+	install -c $(NAME) $(BIN_INS_DIR)
+```
+
+
+## Add NVram
+* Edit the file: ```/snx_sdk/filesystem/rootfs/src/target/linuxrc```
+* Replace:
+```
+#Add nvram inode
+modprobe snx_crypto
+```
+with:
+```
+#Add nvram inode
+modprobe snx_crypto
+modprobe snx_nvram
+mknod /dev/nvram c 251 0
+```
+
+## Default hostapd.conf
+```
+interface=wlan1
+channel=1
+ctrl_interface=/var/run/hostapd
+driver=rtl871xdrv
+ssid=camera
+beacon_int=100
+hw_mode=g
+ieee80211n=1
+wme_enabled=1
+ht_capab=[SHORT-GI-20][SHORT-GI-40]
+max_num_sta=8
+auth_algs=1
+wpa_passphrase=cameraX
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP
+interface=wlan0
+ignore_broadcast_ssid=0
+```
+
+
+# Load snx_i2s_gpio driver
+* edit the file: ```/snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rcS```
+* Add: ``` modprobe snx_i2s_gpio ```
+
+
+
+#power on sensor
+/bin/gpio_ms1 -n 6 -m 1 -v 1
+modprobe mt7601Usta
+
+
+#
+hostapd -B -P /var/run/hostapd.pid /etc/hostapd.conf
+
+#
+#insmod isp driver 
+
+
+Play sound upon first-boot.
+Play sound upon reboot.
+Play sound upon button push.
+
+## Generate sound files to indicate status
+
+
+# Describe how to modify files to listen to your own smoke alarms.
