@@ -231,6 +231,8 @@ endif
 * Describe how to setup the camera 
 * Describe how to change the password
 * Describe how to connect telnet
+* Play sound files to indicate status (first boot, boot, button push)
+* Describe how to modify files to listen to your own smoke alarms.
 * Describe how to view the webui at: http://xx.xx.xx.xx:8000
 * Enable Sonix EZ-SETUP ssid=UID.conf    ssid_key=w^2smpAz
    snx_rst
@@ -321,11 +323,3 @@ hostapd -B -P /var/run/hostapd.pid /etc/hostapd.conf
 #insmod isp driver 
 
 
-Play sound upon first-boot.
-Play sound upon reboot.
-Play sound upon button push.
-
-## Generate sound files to indicate status
-
-
-# Describe how to modify files to listen to your own smoke alarms.
