@@ -2,6 +2,8 @@ These instructions will enable you to construct your own firmware for the Xiaomi
 
 These instructions will compile a wifi driver for the rtl8188eu. In this driver the CONCURRENT MODE will be enabled to have STA and AP functionality at the same time (be connected to an Accesspoint and also be a AccessPoint itself).
 
+The firmware will have the Sonix WebAdmin enabled, but unfortunatly not everything works.
+
 For the initial WiFi setup Realtek Simple Config will be used. This will enable setting up the device via an App using a pincode.
 
 The firmware file "FIRMWARE_660R.bin" should be placed in the root of a FAT formatted sdcard. Holding the setup button for 10 seconds during powering-on the camera with the sdcard inserted.
@@ -222,6 +224,7 @@ endif
 
 # TODO:
 * Fix and describe snx_rtsp_server usage
+* Modify snx_rtsp_server to write out to /usr/bin and not /usr/bin/example/ipc_func/.....
 * Fix sonix_proj
 * Describe how to install snx_rtsp_server
 * Describe how to add Sonix_proj
@@ -233,12 +236,6 @@ endif
    snx_rst
 
 
-## Add snx_rtsp_server
-(I've unable to compile the code thus )
-Download the binary from samtap: https://github.com/samtap/fang-hacks/blob/0d2913f11b6bcf471f97e7bb29e6d4b5777c1dbf/usr/bin/snx_rtsp_server  
-And place it here: "/home/dev/SN986_1.60_QR_Scan_019a_20160606_0951/snx_sdk/rootfs/bin/"  
-set execution rights by: chmod +x snx_rtsp_server
-chmod +x snx_rtsp_server
 
 ## How to connect to the camera
 8 digits pincode: 12345678
