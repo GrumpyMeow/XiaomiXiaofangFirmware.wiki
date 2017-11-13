@@ -338,3 +338,21 @@ hostapd -B /etc/hostapd.conf
 
 
 /bin/sonix-proj &
+
+
+UserRelated_SSID :
+SNIP39_AAINAMMC
+/bin # nvram_get UserRelated_Password
+UserRelated_Password :
+2mpAzUUmsU77q
+
+
+
+
+
+yellow led on: gpio_led -n 3 -m 1 -v 1
+yellow led off: gpio_led -n 3 -m 1 -v 1
+
+
+
+modprobe iptables
