@@ -1,32 +1,43 @@
-These instructions will enable you to construct your own firmware for the Xiaomi Xiaofang camera. The firmware will not overwrite the kernel, but will overwrite the ROOTFS-R.
+These instructions will enable you to construct your own firmware for the Xiaomi Xiaofang camera. These instructions will result in a firmware with only the ROOTFS-R image. Thus keeping the original kernel image intact. To gain extra space on the ROOTFS-R image for applications, the image will be made larger than default. The rescue image will be sacrificed for this extra space.
+
+These instructions will compile a wifi driver for the rtl8188eu. In this driver the CONCURRENT MODE will be enabled to have STA and AP functionality at the same time (be connected to an Accesspoint and also be a AccessPoint itself).
+
+For the initial WiFi setup Realtek Simple Config will be used. This will enable setting up the device via an App using a pincode.
 
 The firmware file "FIRMWARE_660R.bin" should be placed in the root of a FAT formatted sdcard. Holding the setup button for 10 seconds during powering-on the camera with the sdcard inserted.
 
 # Prerequisites
-* Sonix Virtual Appliance image
-* Sonix SDK SN986 v1.60
-* Assets package
-* [optional] "USR SimpleConfig" from the AppStore to configure the camera
+To follow the steps the following prerequisites are needed:
+* Sonix Build Environment Image (Virtual Appliance image)
+* Sonix SDK SN986 (for instance: v1.60)
+* Assets package (compiled for this instruction)
+* [optional] "USR SimpleConfig" from the AppStore to configure the camera for initial WiFi setup.
 
 ## extract the SDK
+We will start up with preparing the SDK in the Build Environment
+* Boot up the Sonix Build Environment in VirtualBox
+* Login as: root / devel
 * Navigate to a directory: ```cd /root```
-* Place the Sonix SDK in the folder "/root"
-* Extract the sdk in /root: ```tar xvf /home/dev/SN986_1.60_QR_Scan_019a_20160606_0951.tgz```
-* Navigate to the directory: ```cd /root/SN986_1.60_QR_Scan_019a_20160606_0951```
-* Pick up the package "usb-wifi.tgz" from another SDK and overwrite in: "/root/SN986_1.60_QR_Scan_019a_20160606_0951.org/package/driver/"
+* Place the Sonix SDK .tgz file in the folder "/root"
+* Extract the sdk in the /root: ```tar xvf /home/dev/SN986_1.60_QR_Scan_019a_20160606_0951.tgz```
+* Navigate to the directory of the extracted sdk: ```cd /root/SN986_1.60_QR_Scan_019a_20160606_0951```
+* [SDK 1.60 specific] Replace the empty "usb-wifi.tgz" of SDK 1.60 with the version of the Assets package. Overwrite in: "/root/SN986_1.60_QR_Scan_019a_20160606_0951.org/package/driver/"
 * Unpack the SDK: ```./snx_unpack.sh```
-* move the snx_sdk to the root: ```mv snx_sdk /snx_sdk```
+* Move the snx_sdk directory (for shorter pathnames) to the root: ```mv snx_sdk /snx_sdk```
 
-## Replace unknown root password with password ismart12
+## Replace the unknown root password
+The password files which are present in the SDK have an unknown root password. We replace these password hashes with the hash of the password "ismart12":
 * Edit the file: /snx_sdk/filesystem/rootfs/src/target/root/etc_default/shadow
-* replace: ```root:$1$2368HyEJ$kwdhYsA4j0BOLLvdohThM1:10933:0:99999:7:::```
-* with: ```root:rJ0FHsG0ZbyZo:17092:0:99999:7:::```
+* Replace: ```root:$1$2368HyEJ$kwdhYsA4j0BOLLvdohThM1:10933:0:99999:7:::```
+* With: ```root:rJ0FHsG0ZbyZo:17092:0:99999:7:::```
 
 ## Remove the default WPA_SUPPLICANT
+WPA_SUPPLICANT is a configuration file to have the device connect to a specific accesspoint. We will configure this later via another way.
 * Remove: /snx_sdk/filesystem/rootfs/src/target/root/etc_default/wpa_supplicant.conf
 * Remove: /snx_sdk/filesystem/rootfs/src/target/root/etc_default/Wireless/
 
 ## Remove eth0
+The SN98660 chipset has an ethernet interface, but is disconnected for the Xiaofang. Loading the ethernet (snx_mac) driver will also hang the device during boot. 
 * Edit the file: /snx_sdk/filesystem/rootfs/src/target/root/etc_default/network/interfaces
 * Remove: 
 ```
@@ -36,6 +47,7 @@ iface eth0 inet dhcp
 ```
 
 # Modify default configured nameserver
+The "resolv.conf" is a configuration file used by DNS resolvement.
 * Edit the file: /snx_sdk/filesystem/rootfs/src/target/root/etc_default/resolv.conf
 * Replace contents with: ```nameserver 8.8.8.8```
 
@@ -112,23 +124,28 @@ endif
 * extract "IQ.bin.gz" to: ```/snx_sdk/driver/iq/rootfs/root/etc_default/firmware/sc2135/```
 
 ## Add a snx_isp.ko with support for sc2135
+The snx_isp.ko that comes with the SDK does not have support for the Humansens SC2135 optical sensor. To overcome this we will use the version from the Assets package. 
 * Replace the file ```/snx_sdk/driver/video/ko/isp3/snx_isp.ko``` with the version from the assets to support the sc2135 optical sensor.
 
-## Enable support for nvram
+## Enable support for NVRAM
+The NVRAM is used to store a unique ID which will be read during the initial setup via EZ-SETUP or the Xiaomi setup. We will enable the NVRAM, but it's unused with Realtek Simple Config.
 * Edit the file: ```/snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rcS```
 * Add the line: ```modprobe snx_nvram```
 
 ## Add instructions for compilation of the wifi drivers
+The "modules" file will be used by the SDK to generate the Makefile.mod. In this Makefile there needs to be support for compiling the drivers from source.
 * Edit the file: ```snx_sdk/buildscripts/modules```
 * Search for: ```[usb-wifi]```
 * Append "source": ```type=driver|compile_rescue|source```
 
 ## Correct wifi driver version keys
+In the Makefile the CONFIG keys which are being checked for are not exactly the same as the keys which are set. The buildnumber is added and needs to be removed from the key names.
 * Edit the file: ```/snx_sdk/driver/usb-wifi/src/driver/Makefile```
 * Modify the line to this: ```SUB_DIRS-$(CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_0_3) += rtl8188EUS_v4.3.0.3_10997```
 * Modify the line to this: ```SUB_DIRS-$(CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_15) += rtl8188EUS_v4.3.15_13239_simpleconfig```
 
 ## Start Realtek SimpleConfig during boot
+For now i've chosen to use Realtek Simple Config for the initial WiFi setup. I'm using the /tmp folder as the tool writes out WiFi scan results to files.
 * Edit the file: ```snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rc.local```
 * Add the following instruction at the end of the file:
 ```
@@ -143,6 +160,7 @@ hostapd -B /etc/hostapd.conf
 ```
 
 ## Enable concurrent mode
+The RTL8188 device supports STA+AP mode. Thus be connected to an Accesspoint and be an Accesspoint itself.
 * Edit the file: ```/snx_sdk/driver/usb-wifi/src/driver/rtl8188EUS_v4.3.15_13239_simpleconfig/Makefile```
 * Search for: ```SONIX926```
 * Uncomment the line: ```#EXTRA_CFLAGS += -DCONFIG_CONCURRENT_MODE```
@@ -172,7 +190,7 @@ max_num_sta=8
 wpa_group_rekey=86400
 ```
 
-## Enable Sonix EZ-SETUP
+## [Work in progress] Enable Sonix EZ-SETUP
 * later on select "EZ-SETUP" in "make menuconfig".
 * Edit the file: ```/snx_sdk/app/ez-setup/src/ez-setup/Makefile```
 * Change: "CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_0_3_10997" to "CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_0_3"
@@ -182,8 +200,6 @@ ifeq ($(CONFIG_MODULE_USB_WIFI_RTL8188EUS_4_3_15), y)
 CFLAGS 		+= -DRTL8188=1
 endif
 ```
-
-
 
 ## Compilation of the firmware
 * navigate to: ```/snx_sdk/buildscripts/```
@@ -202,7 +218,6 @@ endif
 * Execute: ```make```
 * Execute: ```make install```
 * Copy the file FIRMWARE_660R.bin from /snx_sdk/image/ and place it on a sdcard to flash to the camera.
-
 
 
 # TODO:
