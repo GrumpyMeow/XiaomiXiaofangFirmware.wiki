@@ -323,3 +323,18 @@ hostapd -B -P /var/run/hostapd.pid /etc/hostapd.conf
 #insmod isp driver 
 
 
+etc/rc folder is needed.
+extract rc.gz in folder ```/media/cramfs/root/etc_default/rc/```
+
+
+if [ ! -f /etc/wpa_supplicant.conf ]; then
+	cp /bin/rtw_simple_config /tmp
+	cd /tmp
+	./rtw_simple_config -i wlan0 -p 12345678 -n camera -c /etc/wpa_supplicant.conf &
+	sleep 5s
+fi
+ifconfig wlan1 up
+hostapd -B /etc/hostapd.conf
+
+
+/bin/sonix-proj &
