@@ -331,7 +331,7 @@ hostapd -B -P /var/run/hostapd.pid /etc/hostapd.conf
 
 
 
-etc/rc folder is needed.
+# todo: etc/rc folder is needed.
 extract rc.gz in folder ```/media/cramfs/root/etc_default/rc/```
 
 
@@ -345,20 +345,23 @@ ifconfig wlan1 up
 hostapd -B /etc/hostapd.conf
 
 
+# todo: Add load iptables
+* Add to rc.local or rcS: ```modprobe iptables```
 
-
-
-
-
-
-yellow led on: gpio_led -n 3 -m 1 -v 1
-yellow led off: gpio_led -n 3 -m 1 -v 1
-
-
-
-modprobe iptables
-
-add to ntp.conf:	
+# todo: Fix ntp.conf file
+*add to ntp.conf:	
+```
 	time_zone       GMT+01_Amsterdam,Berlin,Rome,Stockholm,Warsaw
 	ntp_server      0.europe.pool.ntp.org
 	time_daylight   on
+```
+
+# todo: Fix exception off 'monitor_action'
+* Reads from /tmp/record
+* file is used for motiondetection by the WebAdmin motion-detection page
+* file is in /usr/sbin
+* Writes out to /var/log/monitor_action
+* Writes out to /media/mmcblk0
+* Writes out to /usr/web/images/motion_person.bmp
+* Reads from /proc/codec???
+* Reads video streams: stream1video, stream2video, stream3video
