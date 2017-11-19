@@ -261,6 +261,7 @@ endif
 
 
 # TODO:
+* Fix missing wsdd, download sourcecode and cross compile.
 * Fix and describe snx_rtsp_server usage
 * Modify snx_rtsp_server to write out to /usr/bin and not /usr/bin/example/ipc_func/.....
 * Fix sonix_proj
