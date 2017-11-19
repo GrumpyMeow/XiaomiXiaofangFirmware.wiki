@@ -172,6 +172,13 @@ The NVRAM is used to store a unique ID which will be read during the initial set
 * Edit the file: ```/snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rcS```
 * Add the line: ```modprobe snx_nvram```
 
+## Modify time-zone settings
+* Edit the file: ```/snx_sdk/app/web-admin/rootfs/root/etc_default/ntp.conf```
+* Replace ```GMT+08_Beijing,Hong_Kong,Shanghai``` with ```GMT+01_Amsterdam,Berlin,Rome,Stockholm,Warsaw```
+* Edit the file: ```/snx_sdk/app/web-admin/rootfs/root/etc_default/TZ```
+* Replace ```GMT-08:00``` with ```GMT+01:00```
+
+
 ## Add instructions for compilation of the wifi drivers
 The "modules" file will be used by the SDK to generate the Makefile.mod. In this Makefile there needs to be support for compiling the drivers from source.
 * Edit the file: ```snx_sdk/buildscripts/modules```
