@@ -77,6 +77,34 @@ The "resolv.conf" is a configuration file used by DNS resolvement.
 * Edit the file: /snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rcS
 * Add as last line of the file: ```sonix_proj 2>/dev/null 1>/dev/null &```
 
+* Edit the file: ```/snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rc.local```
+* Uncomment: 
+```
+echo "Start http-tunneling-serv ..."
+/bin/http-tunneling-serv &
+echo 
+```
+* Uncomment (and redirect output to null):
+```
+echo "Start sonix-proj ..."
+/bin/sonix-proj 2>/dev/null 1>/dev/null &
+echo
+```
+* Ucomment:
+```
+if [ -f /usr/bin/SnOnvif ]; then
+    echo "Start Onvif ..."
+    /usr/bin/SnOnvif &
+    echo 
+fi
+```
+* Uncomment:
+```
+#echo "Start wsdd ..."
+#/bin/wsdd &
+#echo 
+```
+
 
 
 # fix hwclock clock
