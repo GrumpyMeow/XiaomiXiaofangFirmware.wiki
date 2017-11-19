@@ -2,7 +2,7 @@ These instructions will enable you to construct your own firmware for the Xiaomi
 
 These instructions will compile a wifi driver for the rtl8188eu. In this driver the CONCURRENT MODE will be enabled to have STA and AP functionality at the same time (be connected to an Accesspoint and also be a AccessPoint itself).
 
-The firmware will have the Sonix WebAdmin enabled, but unfortunatly not everything works.
+This firmware revolves around the Sonix Galaxy Server, which is a RTSP server. This server is combined with a WebAdmin interface, Onvif support. But unfortunatly not everything is working yet.
 
 For the initial WiFi setup Realtek Simple Config will be used. This will enable setting up the device via an App using a pincode.
 
