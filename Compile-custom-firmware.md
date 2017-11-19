@@ -73,9 +73,11 @@ The "resolv.conf" is a configuration file used by DNS resolvement.
 #mkfs.ext2 -q /dev/loop0
 #mount -t ext2 /dev/loop0 /tmp/record
 ```
-# auto start Sonix Galaxy Server
+# auto start Sonix Galaxy Server and components
 * Edit the file: /snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rcS
 * Add as last line of the file: ```sonix_proj 2>/dev/null 1>/dev/null &```
+
+
 
 # fix hwclock clock
 * Edit the file: /snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rcS
