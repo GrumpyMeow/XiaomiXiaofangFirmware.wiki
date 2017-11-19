@@ -63,7 +63,7 @@ The "resolv.conf" is a configuration file used by DNS resolvement.
 * Uncomment the line: ```#modprobe snx_vb2```
 * Uncomment the line: ```#modprobe snx_vc snx_vb2=1 snx_percent=0```
 * Uncomment the line: ```#modprobe snx_vo```
-* Uncomment the line: ```#modprobe snx_dhid```
+* Keep the the line commented: ```#modprobe snx_dhid```
 * Uncomment the block:
 ```
 #mkdir -p /tmp/record
@@ -328,6 +328,20 @@ modprobe snx_crypto
 modprobe snx_nvram
 mknod /dev/nvram c 251 0
 ```
+
+# Fix Sonix EzSetup
+* Edit the file: /snx_sdk/app/ez-setup/src/ez-setup/snx_scan.c
+Comment the lines:
+```
+printf("Send To Uart2 \n");
+SendToUart2((char*)data);
+```
+* Uncomment the lines:
+```
+gQuit_scan_flag = 0;
+gRec_success_flag = 1;
+```
+
 
 ## Default hostapd.conf
 ```
