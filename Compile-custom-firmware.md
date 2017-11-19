@@ -58,13 +58,12 @@ The "resolv.conf" is a configuration file used by DNS resolvement.
 * Remove the line: ```#modprobe rt3070sta```
 * Remove the line: ```#modprobe rt5370sta```
 * Uncomment the line: ```modprobe 8188eu```
-* Replace the line: ```#insmod isp driver``` with ```modprobe sc2135```
+* Keep the line as-is: ```#insmod isp driver```
 * Uncomment the line: ```#modprobe snx_rtc```
 * Uncomment the line: ```#modprobe snx_vb2```
 * Uncomment the line: ```#modprobe snx_vc snx_vb2=1 snx_percent=0```
 * Uncomment the line: ```#modprobe snx_vo```
 * Uncomment the line: ```#modprobe snx_dhid```
-* Uncomment the line: ```#hwclock -s```
 * Uncomment the block:
 ```
 #mkdir -p /tmp/record
@@ -74,6 +73,15 @@ The "resolv.conf" is a configuration file used by DNS resolvement.
 #mkfs.ext2 -q /dev/loop0
 #mount -t ext2 /dev/loop0 /tmp/record
 ```
+# auto start Sonix Galaxy Server
+* Edit the file: /snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rcS
+* Add as last line of the file: ```sonix_proj 2>/dev/null 1>/dev/null &```
+
+# fix hwclock clock
+* Edit the file: /snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rcS
+* Comment the line: ```modprobe snx_rtc```
+* Comment the line: ```timing_cali &```
+* Keep commented the line: ```#hwclock -s```
 
 # Modify rc.local
 * Edit the file: ```/snx_sdk/filesystem/rootfs/src/target/root/etc_default/init.d/rc.local```
@@ -320,7 +328,7 @@ modprobe mt7601Usta
 hostapd -B -P /var/run/hostapd.pid /etc/hostapd.conf
 
 #
-#insmod isp driver 
+
 
 
 etc/rc folder is needed.
@@ -337,14 +345,7 @@ ifconfig wlan1 up
 hostapd -B /etc/hostapd.conf
 
 
-/bin/sonix-proj &
 
-
-UserRelated_SSID :
-SNIP39_AAINAMMC
-/bin # nvram_get UserRelated_Password
-UserRelated_Password :
-2mpAzUUmsU77q
 
 
 
@@ -356,3 +357,8 @@ yellow led off: gpio_led -n 3 -m 1 -v 1
 
 
 modprobe iptables
+
+add to ntp.conf:	
+	time_zone       GMT+01_Amsterdam,Berlin,Rome,Stockholm,Warsaw
+	ntp_server      0.europe.pool.ntp.org
+	time_daylight   on
