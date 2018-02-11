@@ -30,4 +30,6 @@ cd /home/dev/toolchain
 ct-ng arm-unknown-linux-uclibcgnueabi
 #ct-ng menuconfig
 ct-ng build
+
+export PATH="${PATH}:/home/dev/toolchain/bin"
 ```
