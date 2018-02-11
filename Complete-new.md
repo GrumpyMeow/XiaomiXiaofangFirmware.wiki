@@ -1,3 +1,4 @@
+```
 # Create user to use for ct-ng (root is not allowed)
 adduser dev --disabled-password
 
@@ -29,3 +30,4 @@ cd /home/dev/toolchain
 ct-ng arm-unknown-linux-uclibcgnueabi
 #ct-ng menuconfig
 ct-ng build
+```
